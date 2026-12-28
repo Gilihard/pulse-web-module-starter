@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>pulse web · справочники оргструктуры</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8;
+    --line:#cbd5e1; --line2:#e2e8f0; --bg:#f8fafc;
+    --accent:#4f46e5; --accent-bg:#eef2ff;
+    --fk:#b45309; --fk-bg:#fef3c7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;font-size:13px}
+  .page{max-width:1460px;margin:0 auto;padding:26px 30px 40px}
+  header h1{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+  header p{margin:0;color:var(--ink2);font-size:13px}
+  .badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;
+    background:var(--accent-bg);color:var(--accent);font-size:11px;font-weight:600;
+    vertical-align:2px}
+  h2{font-size:14px;margin:30px 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+
+  .diagram{position:relative;height:1010px;margin-top:18px}
+  .diagram svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .diagram svg path{fill:none;stroke:#94a3b8;stroke-width:1.4}
+  .diagram svg path.soft{stroke-dasharray:5 4}
+  .diagram svg text{font-size:11px;fill:var(--ink2);font-family:"Consolas",monospace;
+    paint-order:stroke;stroke:#f8fafc;stroke-width:4px;stroke-linejoin:round}
+
+  .card{position:absolute;background:#fff;border:1px solid var(--line);
+    border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.06);overflow:hidden}
+  .card .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding:8px 12px 7px;border-bottom:1px solid var(--line2);background:#fbfdfe}
+  .card .nm{font-weight:700;font-size:13.5px;font-family:"Consolas",monospace;color:var(--ink)}
+  .card .rows{font-size:11px;color:var(--ink2);white-space:nowrap}
+  .card .sub{padding:6px 12px 2px;color:var(--ink2);font-size:11.5px;line-height:1.35}
+  .card .cols{padding:4px 6px 8px}
+  .f{display:grid;grid-template-columns:minmax(0,1.5fr) .5fr minmax(0,1fr);gap:6px;
+    padding:2px 6px;border-radius:5px;line-height:1.45}
+  .f:hover{background:#f1f5f9}
+  .f .c1{font-family:"Consolas",monospace;font-size:11px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+  .f .c2{font-family:"Consolas",monospace;font-size:11px;color:var(--ink3)}
+  .f .c3{font-size:11px;color:var(--ink2);overflow-wrap:anywhere}
+  .f.pk .c1{color:var(--accent)}
+  .f.fk .c1{color:var(--fk)}
+  .card .more{padding:2px 12px 8px;font-size:11px;color:var(--ink3)}
+  .pill{display:inline-block;padding:0 6px;border-radius:4px;background:var(--accent-bg);
+    color:var(--accent);font-size:10px;font-weight:600;margin-left:4px}
+  .pill.fk{background:var(--fk-bg);color:var(--fk)}
+
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .box{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:14px 18px}
+  .box h3{margin:0 0 8px;font-size:13px}
+  .box ul{margin:0;padding-left:18px;line-height:1.55}
+  .box li{margin-bottom:3px}
+  pre{margin:6px 0 0;padding:10px 12px;background:#0f172a;color:#e2e8f0;border-radius:8px;
+    font-family:"Consolas",monospace;font-size:11.5px;line-height:1.5;overflow:auto;white-space:pre}
+  code{font-family:"Consolas",monospace;font-size:12px;background:#f1f5f9;padding:0 4px;border-radius:3px}
+  .muted{color:var(--ink3);font-size:11px}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>pulse web · справочники оргструктуры <span class="badge">только чтение</span></h1>
+  <p>PostgreSQL · срез 28.12.2026 · 7 таблиц, 503 записи · <b>pulse-reference.sql</b> — схема и данные одним файлом</p>
+</header>
+
+<div class="diagram" id="diagram">
+  <svg id="edges" viewBox="0 0 1400 1010" preserveAspectRatio="none"></svg>
+
+  <div class="card" id="t-dept" style="left:16px;top:16px;width:392px">
+    <div class="hd"><span class="nm">"Departments"</span><span class="rows">7 строк</span></div>
+    <div class="sub">Подразделения ИЦ</div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_department</span><span class="c2">int</span><span class="c3">PK</span></div>
+      <div class="f"><span class="c1">code</span><span class="c2">varchar</span><span class="c3">0608, 2831, 2832, 2833, 2834, 2837, ЦАТ</span></div>
+      <div class="f"><span class="c1">department_name</span><span class="c2">varchar</span><span class="c3">название</span></div>
+      <div class="f"><span class="c1">is_active</span><span class="c2">bool</span><span class="c3">все 7 активны</span></div>
+      <div class="f"><span class="c1">dept_color</span><span class="c2">int</span><span class="c3">цвет в портале</span></div>
+      <div class="f"><span class="c1">sort_order</span><span class="c2">int</span><span class="c3">порядок в меню</span></div>
+      <div class="f"><span class="c1">duty_strict</span><span class="c2">bool</span><span class="c3">флаг регламента</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-users" style="left:482px;top:16px;width:424px">
+    <div class="hd"><span class="nm">"Users"</span><span class="rows">288 строк</span></div>
+    <div class="sub">Сотрудники. Вход в портал — Windows-логин, он же <b>user_name</b></div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_employee</span><span class="c2">bigint</span><span class="c3">PK</span></div>
+      <div class="f"><span class="c1">user_name</span><span class="c2">varchar</span><span class="c3">логин <code>2837_petrov</code></span></div>
+      <div class="f"><span class="c1">fam_io</span><span class="c2">varchar</span><span class="c3">«Фамилия И.О.» — для интерфейса</span></div>
+      <div class="f fk"><span class="c1">id_department</span><span class="c2">int</span><span class="c3">отдел</span></div>
+      <div class="f fk"><span class="c1">job_title</span><span class="c2">int</span><span class="c3">должность → vacation_jobtitles</span></div>
+      <div class="f"><span class="c1">is_active</span><span class="c2">bool</span><span class="c3">работает (1 уволен)</span></div>
+      <div class="f"><span class="c1">is_head</span><span class="c2">bool</span><span class="c3">руководитель (группы/отдела)</span></div>
+      <div class="f"><span class="c1">is_first_head</span><span class="c2">bool</span><span class="c3">начальник отдела, один на отдел</span></div>
+      <div class="f"><span class="c1">is_director</span><span class="c2">bool</span><span class="c3">директор</span></div>
+      <div class="f"><span class="c1">is_cat</span><span class="c2">bool</span><span class="c3">флаг ИЦ</span></div>
+      <div class="f"><span class="c1">work_phone</span><span class="c2">varchar</span><span class="c3">мобильный</span></div>
+      <div class="f"><span class="c1">phone1</span><span class="c2">varchar</span><span class="c3">внутренний</span></div>
+      <div class="f"><span class="c1">foto_path</span><span class="c2">varchar</span><span class="c3"><code>users_photo\логин.jpg</code></span></div>
+    </div>
+    <div class="more">+ ещё 10 полей: fio_full, fam/name/patronim, tabel_number, birth_date, empl_date, email, sex, subdiv1/2, home_phone</div>
+  </div>
+
+  <div class="card" id="t-job" style="left:988px;top:16px;width:396px">
+    <div class="hd"><span class="nm">vacation_jobtitles</span><span class="rows">76 строк</span></div>
+    <div class="sub">Справочник должностей</div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_jobtitle</span><span class="c2">int</span><span class="c3">PK</span></div>
+      <div class="f"><span class="c1">title_name</span><span class="c2">varchar</span><span class="c3">«Инженер-программист 3 кат.»</span></div>
+      <div class="f"><span class="c1">vacation_days</span><span class="c2">int</span><span class="c3">дни отпуска</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-wg" style="left:16px;top:500px;width:392px">
+    <div class="hd"><span class="nm">"WorkGroups"</span><span class="rows">18 строк</span></div>
+    <div class="sub">Дерево групп отдела. Корневая группа — <code>parent_group_id IS NULL</code> («Управление»)</div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_group</span><span class="c2">bigint</span><span class="c3">PK</span></div>
+      <div class="f fk"><span class="c1">id_department</span><span class="c2">int</span><span class="c3">отдел</span></div>
+      <div class="f fk"><span class="c1">parent_group_id</span><span class="c2">bigint</span><span class="c3">родитель → WorkGroups (self)</span></div>
+      <div class="f"><span class="c1">group_name</span><span class="c2">varchar</span><span class="c3">«Лаборатория …»</span></div>
+      <div class="f"><span class="c1">sort_order</span><span class="c2">int</span><span class="c3">порядок</span></div>
+      <div class="f"><span class="c1">is_active</span><span class="c2">bool</span><span class="c3">активна</span></div>
+      <div class="f"><span class="c1">created_by / created_at</span><span class="c2">—</span><span class="c3">служебные</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-wgm" style="left:482px;top:500px;width:424px">
+    <div class="hd"><span class="nm">"WorkGroupMembers"</span><span class="rows">101 строка</span></div>
+    <div class="sub">Состав групп: кто в группе и кем в ней является</div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_member</span><span class="c2">bigint</span><span class="c3">PK</span></div>
+      <div class="f fk"><span class="c1">id_group</span><span class="c2">bigint</span><span class="c3">группа</span></div>
+      <div class="f fk"><span class="c1">id_employee</span><span class="c2">bigint</span><span class="c3">сотрудник</span></div>
+      <div class="f"><span class="c1">role</span><span class="c2">varchar</span><span class="c3">head / deputy / member (head один на группу)</span></div>
+      <div class="f"><span class="c1">sort_order</span><span class="c2">int</span><span class="c3">порядок в списке</span></div>
+      <div class="f"><span class="c1">leader_sort</span><span class="c2">int</span><span class="c3">порядок руководителей</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-wgs" style="left:988px;top:500px;width:396px">
+    <div class="hd"><span class="nm">"WorkGroupSubstitutes"</span><span class="rows">12 строк</span></div>
+    <div class="sub">Замещения внутри группы: кто замещает конкретного члена</div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_pair</span><span class="c2">bigint</span><span class="c3">PK</span></div>
+      <div class="f fk"><span class="c1">substitutes_for_member_id</span><span class="c2">bigint</span><span class="c3">кого замещают</span></div>
+      <div class="f fk"><span class="c1">id_employee</span><span class="c2">bigint</span><span class="c3">кто замещает</span></div>
+      <div class="f fk"><span class="c1">id_group</span><span class="c2">bigint</span><span class="c3">группа</span></div>
+      <div class="f"><span class="c1">sort_order</span><span class="c2">smallint</span><span class="c3">порядок</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-ed" style="left:482px;top:780px;width:424px">
+    <div class="hd"><span class="nm">"WorkGroupEditors"</span><span class="rows">1 строка</span></div>
+    <div class="sub">Кто может править состав групп отдела</div>
+    <div class="cols">
+      <div class="f pk"><span class="c1">id_department</span><span class="c2">int</span><span class="c3">PK, часть 1</span></div>
+      <div class="f pk"><span class="c1">id_employee</span><span class="c2">int</span><span class="c3">PK, часть 2</span></div>
+      <div class="f"><span class="c1">granted_by</span><span class="c2">int</span><span class="c3">кто выдал</span></div>
+      <div class="f"><span class="c1">granted_at</span><span class="c2">timestamptz</span><span class="c3">когда</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Связи и ключи стыковки</h2>
+<div class="cols2">
+  <div class="box">
+    <h3>Что на что ссылается</h3>
+    <ul>
+      <li><code>Users.id_department</code> → <code>Departments.id_department</code></li>
+      <li><code>Users.job_title</code> → <code>vacation_jobtitles.id_jobtitle</code> <span class="muted">(логическая, FK в БД нет)</span></li>
+      <li><code>WorkGroups.id_department</code> → <code>Departments.id_department</code></li>
+      <li><code>WorkGroups.parent_group_id</code> → <code>WorkGroups.id_group</code> (дерево)</li>
+      <li><code>WorkGroupMembers.id_group</code> → <code>WorkGroups.id_group</code></li>
+      <li><code>WorkGroupMembers.id_employee</code> → <code>Users.id_employee</code></li>
+      <li><code>WorkGroupSubstitutes.substitutes_for_member_id</code> → <code>WorkGroupMembers.id_member</code></li>
+      <li><code>WorkGroupSubstitutes.id_employee</code> → <code>Users.id_employee</code></li>
+      <li><code>WorkGroupEditors.id_department</code> → <code>Departments</code>, <code>id_employee</code> → <code>Users</code></li>
+      <li><span class="muted">все связи — обычные FK, ON DELETE CASCADE у составов</span></li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Правила работы с таблицами</h3>
+    <ul>
+      <li>Таблицы <b>общие</b>: читать можно, менять нельзя (пишет портал и Access).</li>
+      <li>Имена с заглавной буквы — в двойных кавычках: <code>"Users"</code>, <code>"Departments"</code>.</li>
+      <li>Свои таблицы называть со своим префиксом, ссылки на эти — по <code>id_*</code>.</li>
+      <li><code>bigint</code> через драйвер <code>pg</code> приходит строкой — <code>Number(id)</code>.</li>
+      <li>«Свой отдел» = <code>Users.id_department</code> сотрудника; руководители — по флагам, не по ролям портала.</li>
+      <li>Корень дерева групп: <code>parent_group_id IS NULL</code>; руководитель группы — <code>role = 'head'</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Загрузка</h2>
+<div class="box">
+<pre>createdb pulse_ref
+psql -d pulse_ref -f pulse-reference.sql
+
+-- проверка:
+select count(*) from "Users";              -- 288
+select count(*) from "Departments";        -- 7
+select count(*) from "WorkGroups";         -- 18
+select count(*) from "WorkGroupMembers";   -- 101</pre>
+<p class="muted" style="margin-top:8px">Файл совместим с PostgreSQL 12+; в pgAdmin — создать базу, открыть файл в Query Tool, выполнить целиком.</p>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var diagram = document.getElementById('diagram');
+  var svg = document.getElementById('edges');
+  var W = 1400, H = 1010;
+
+  // tail: [tableId, side, fraction]  head: [tableId, side, fraction]
+  var rels = [
+    {a:['t-users','left',0.42],  b:['t-dept','right',0.50],  label:'id_department'},
+    {a:['t-users','right',0.35], b:['t-job','left',0.50],     label:'job_title'},
+    {a:['t-dept','bottom',0.50], b:['t-wg','top',0.50],       label:'id_department'},
+    {a:['t-wg','right',0.45],    b:['t-wgm','left',0.35],     label:'id_group'},
+    {a:['t-wgm','top',0.45],     b:['t-users','bottom',0.45], label:'id_employee'},
+    {a:['t-wgs','left',0.42],    b:['t-wgm','right',0.60],    label:'→ id_member'},
+    {a:['t-wgs','top',0.32],     b:['t-users','bottom',0.86], label:'id_employee'},
+    {a:['t-ed','left',0.40],     b:['t-dept','bottom',0.42],  label:'dept', route:'gutter-left'},
+    {a:['t-ed','right',0.40],    b:['t-users','bottom',0.97], label:'id_employee', route:'gutter-right'}
+  ];
+
+  function pt(id, side, frac){
+    var el = document.getElementById(id);
+    var r = el.getBoundingClientRect();
+    var d = diagram.getBoundingClientRect();
+    var x0 = r.left - d.left, y0 = r.top - d.top, w = r.width, h = r.height;
+    if(side === 'left')   return {x:x0,       y:y0 + h*frac, nx:-1, ny:0};
+    if(side === 'right')  return {x:x0+w,     y:y0 + h*frac, nx:1,  ny:0};
+    if(side === 'top')    return {x:x0 + w*frac, y:y0,        nx:0,  ny:-1};
+    return {x:x0 + w*frac, y:y0+h, nx:0, ny:1};
+  }
+
+  function bezier(a, b, dist){
+    var c1x = a.x + a.nx*dist, c1y = a.y + a.ny*dist;
+    var c2x = b.x + b.nx*dist, c2y = b.y + b.ny*dist;
+    return 'M'+a.x+','+a.y+' C'+c1x+','+c1y+' '+c2x+','+c2y+' '+b.x+','+b.y;
+  }
+
+  function roundPath(pts, r){
+    // polyline with rounded corners
+    var d = 'M'+pts[0].x+','+pts[0].y;
+    for(var i=1;i<pts.length-1;i++){
+      var p0=pts[i-1], p1=pts[i], p2=pts[i+1];
+      var l1=Math.hypot(p1.x-p0.x,p1.y-p0.y), l2=Math.hypot(p2.x-p1.x,p2.y-p1.y);
+      var rr = Math.min(r, l1/2, l2/2);
+      var s = {x:p1.x-(p1.x-p0.x)*rr/l1, y:p1.y-(p1.y-p0.y)*rr/l1};
+      var e = {x:p1.x+(p2.x-p1.x)*rr/l2, y:p1.y+(p2.y-p1.y)*rr/l2};
+      d += ' L'+s.x+','+s.y+' Q'+p1.x+','+p1.y+' '+e.x+','+e.y;
+    }
+    var last = pts[pts.length-1];
+    d += ' L'+last.x+','+last.y;
+    return d;
+  }
+
+  function draw(){
+    svg.innerHTML = '';
+    var NS = 'http://www.w3.org/2000/svg';
+    // measure diagram size in px -> viewBox match
+    var d = diagram.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 '+d.width+' '+d.height);
+
+    rels.forEach(function(r){
+      var a = pt(r.a[0], r.a[1], r.a[2]);
+      var b = pt(r.b[0], r.b[1], r.b[2]);
+      var path, mid;
+      if(r.route === 'gutter-left'){
+        var gx = 445; // between col1 (right 408) and col2 (left 482)
+        path = roundPath([a, {x:gx, y:a.y}, {x:gx, y:b.y+34}, {x:b.x, y:b.y+34}, b], 14);
+      } else if(r.route === 'gutter-right'){
+        var gx2 = 947; // between col2 (right 906) and col3 (left 988)
+        path = roundPath([a, {x:gx2, y:a.y}, {x:gx2, y:b.y+34}, {x:b.x, y:b.y+34}, b], 14);
+      } else {
+        path = bezier(a, b, 34);
+      }
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', path);
+      if(r.soft) p.setAttribute('class','soft');
+      svg.appendChild(p);
+
+      // arrow head marker dot
+      var dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('cx', b.x); dot.setAttribute('cy', b.y);
+      dot.setAttribute('r', 2.6); dot.setAttribute('fill', '#64748b');
+      svg.appendChild(dot);
+      var dot2 = document.createElementNS(NS, 'circle');
+      dot2.setAttribute('cx', a.x); dot2.setAttribute('cy', a.y);
+      dot2.setAttribute('r', 2.6); dot2.setAttribute('fill', '#fff');
+      dot2.setAttribute('stroke', '#64748b'); dot2.setAttribute('stroke-width', 1.2);
+      svg.appendChild(dot2);
+
+      // label at middle of path
+      var len = p.getTotalLength();
+      var mp = p.getPointAtLength(len*0.5);
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('x', mp.x); t.setAttribute('y', mp.y - 5);
+      t.setAttribute('text-anchor', 'middle');
+      t.textContent = r.label;
+      svg.appendChild(t);
+    });
+  }
+
+  window.addEventListener('resize', draw);
+  window.addEventListener('load', draw);
+  // wait for fonts/layout
+  setTimeout(draw, 60);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "port": 4000,
+  "db": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "pulse_ref",
+    "user": "postgres",
+    "password": "УКАЖИТЕ_ПАРОЛЬ"
+  },
+  "devUser": "2837_kitaeval"
+}
